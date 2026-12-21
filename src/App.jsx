@@ -45,12 +45,12 @@ function App() {
 
         <Routes>
           <Route path='/' element={<Home />}></Route>
-          <Route path='menu' element={<Menu />}></Route>
+          <Route path='menu' element={<Menu productsItem={productsItem} />}></Route>
           <Route path='order' element={<Order />}></Route>
-          <Route path='addmenu' element={<AddMenu setImage={setImage} 
-          image={image} productsItem={productsItem} addProduct={addProduct} 
-          name={name} setName={setName} price={price} setPrice={setPrice} />}></Route>
-          
+          <Route path='addmenu' element={<AddMenu setImage={setImage}
+            image={image} productsItem={productsItem} addProduct={addProduct}
+            name={name} setName={setName} price={price} setPrice={setPrice} />}></Route>
+
         </Routes>
 
       </div>
