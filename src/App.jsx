@@ -7,12 +7,39 @@ import Home from './pages/Home'
 import Order from './pages/Order'
 import AddMenu from './pages/AddMenu'
 
+
 function App() {
 
   const [productsItem, setProduct] = useState([])
+
+  //ito yung ang usestate na pag ADD ng Item
   const [name, setName] = useState("")
   const [price, setPrice] = useState("")
   const [image, setImage] = useState(null);
+
+
+  const [cart, setCart] = useState([])
+
+
+
+  const addToCart = (product) => {
+
+    const existingItem = cart.find((c) => c.id === product.id)
+
+    if (existingItem) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id
+            ? { ...item, qty: item.qty + 1 }
+            : item
+        )
+      );
+    } else {
+      setCart([...cart, { ...product, qty: 1 }]);
+    }
+
+
+  }
 
   const addProduct = (e) => {
     e.preventDefault()
@@ -20,7 +47,8 @@ function App() {
       id: Date.now(),
       productname: name,
       productprice: price,
-      img: image
+      img: image,
+      qty: 1
     }
     setProduct([...productsItem, product])
 
@@ -31,7 +59,7 @@ function App() {
   }
 
   console.log(productsItem)
-
+  console.log(addToCart)
 
   return (
     <>
@@ -45,8 +73,8 @@ function App() {
 
         <Routes>
           <Route path='/' element={<Home />}></Route>
-          <Route path='menu' element={<Menu productsItem={productsItem} />}></Route>
-          <Route path='order' element={<Order />}></Route>
+          <Route path='menu' element={<Menu productsItem={productsItem} addToCart={addToCart} />}></Route>
+          <Route path='order' element={<Order cart={cart} />}></Route>
           <Route path='addmenu' element={<AddMenu setImage={setImage}
             image={image} productsItem={productsItem} addProduct={addProduct}
             name={name} setName={setName} price={price} setPrice={setPrice} />}></Route>
