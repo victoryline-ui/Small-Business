@@ -52,7 +52,6 @@ function App() {
     }
     setProduct([...productsItem, product])
 
-
     setName("")
     setPrice("")
     setImage(null)
@@ -73,7 +72,7 @@ function App() {
 
         <Routes>
           <Route path='/' element={<Home />}></Route>
-          <Route path='menu' element={<Menu productsItem={productsItem} addToCart={addToCart} />}></Route>
+          <Route path='menu' element={<Menu productsItem={productsItem} addToCart={addToCart} cart={cart} />}></Route>
           <Route path='order' element={<Order cart={cart} />}></Route>
           <Route path='addmenu' element={<AddMenu setImage={setImage}
             image={image} productsItem={productsItem} addProduct={addProduct}
