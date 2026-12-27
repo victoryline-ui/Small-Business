@@ -23,9 +23,7 @@ function App() {
 
 
   const addToCart = (product) => {
-
     const existingItem = cart.find((c) => c.id === product.id)
-
     if (existingItem) {
       setCart(
         cart.map((item) =>
@@ -37,7 +35,38 @@ function App() {
     } else {
       setCart([...cart, { ...product, qty: 1 }]);
     }
+  }
 
+
+  const removeFromCart = (id) => {
+    setCart(cart.filter((item) => item.id !== id))
+  }
+
+  const decreaseQty = (id) => {
+    const remove = cart.find((c) => c.id === id)
+    if (remove.qty === 1) {
+      removeFromCart(id)
+    } else {
+      setCart(cart.map((item) =>
+        item.id === id ? {
+          ...item, qty: item.qty - 1
+        }
+          : item
+      ))
+    }
+
+  }
+
+  const addQty = (id) => {
+    const remove = cart.find((c) => c.id === id)
+    
+      setCart(cart.map((item) =>
+        item.id === id ? {
+          ...item, qty: item.qty + 1
+        }
+          : item
+      ))
+    
 
   }
 
@@ -73,7 +102,7 @@ function App() {
         <Routes>
           <Route path='/' element={<Home />}></Route>
           <Route path='menu' element={<Menu productsItem={productsItem} addToCart={addToCart} cart={cart} />}></Route>
-          <Route path='order' element={<Order cart={cart} />}></Route>
+          <Route path='order' element={<Order cart={cart} decreaseQty={decreaseQty} removeFromCart={removeFromCart} addQty={addQty} />}></Route>
           <Route path='addmenu' element={<AddMenu setImage={setImage}
             image={image} productsItem={productsItem} addProduct={addProduct}
             name={name} setName={setName} price={price} setPrice={setPrice} />}></Route>

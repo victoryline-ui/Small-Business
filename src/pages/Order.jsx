@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Order = ({ cart }) => {
+const Order = ({ cart, removeFromCart, decreaseQty, addQty }) => {
 
     const total = cart.reduce((sum, item) => sum + Number(item.productprice) * item.qty, 0)
 
@@ -10,8 +10,11 @@ const Order = ({ cart }) => {
 
             <ul>
                 {cart.map((item) => (
-                    <li key={item.id}> {item.productname}  {item.productprice}  <img src={item.img} alt={item.productname} />
+                    <li key={item.id}> {item.productname}  {item.productprice}  <img src={item.img} />
                         <p>Item {item.qty}</p>
+                        <button onClick={() => removeFromCart(item.id)}>x</button>
+                        <button onClick={() => decreaseQty(item.id)}>-</button>
+                        <button onClick={() => addQty(item.id)}>+</button>
                     </li>
 
 
