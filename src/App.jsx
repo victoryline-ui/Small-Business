@@ -22,6 +22,8 @@ function App() {
 
 
 
+
+
   const addToCart = (product) => {
     const existingItem = cart.find((c) => c.id === product.id)
     if (existingItem) {
@@ -44,6 +46,7 @@ function App() {
 
   const decreaseQty = (id) => {
     const remove = cart.find((c) => c.id === id)
+
     if (remove.qty === 1) {
       removeFromCart(id)
     } else {
@@ -59,19 +62,28 @@ function App() {
 
   const addQty = (id) => {
     const remove = cart.find((c) => c.id === id)
-    
-      setCart(cart.map((item) =>
-        item.id === id ? {
-          ...item, qty: item.qty + 1
-        }
-          : item
-      ))
-    
+
+    setCart(cart.map((item) =>
+      item.id === id ? {
+        ...item, qty: item.qty + 1
+      }
+        : item
+    ))
+
 
   }
 
   const addProduct = (e) => {
     e.preventDefault()
+    if (!name.trim() || !price.trim() || !image) {
+      alert("Please fill in all fields.")
+      return;
+    }
+    if (Number(price) <= 0) {
+      alert("Price must be greater than 0.")
+      return
+    }
+
     const product = {
       id: Date.now(),
       productname: name,
@@ -79,6 +91,7 @@ function App() {
       img: image,
       qty: 1
     }
+
     setProduct([...productsItem, product])
 
     setName("")
@@ -91,12 +104,14 @@ function App() {
 
   return (
     <>
-      <div>
-        <nav >
-          <Link to="/">Home</Link>
-          <Link to="menu" >Menu</Link>
-          <Link to="order">Order</Link>
-          <Link to="addmenu">AddMenu</Link>
+      <div className='min-h-screen bg-stone-100 text-stone-800 flex flex-col'>
+        <nav className='bg-white border-b border-stone-200 shadow-sm px-6 py-4 flex items-center justify-between text-xl font-bold text-amber-900'>
+
+          <Link className='flex items-center gap-6 text-stone-600 font-medium' to="/">Home</Link>
+          <Link className='flex items-center gap-6 text-stone-600 font-medium' to="menu" >Menu</Link>
+          <Link className='flex items-center gap-6 text-stone-600 font-medium' to="order">Order</Link>
+          <Link className='flex items-center gap-6 text-stone-600 font-medium' to="addmenu">AddMenu</Link>
+
         </nav>
 
         <Routes>
